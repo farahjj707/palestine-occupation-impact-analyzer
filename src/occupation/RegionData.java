@@ -11,7 +11,7 @@ public class RegionData {
 		this.data=d;
 		this.region=r;
 		this.warstates=w;
-		arrayofregion.add(this);
+		if (getClass() == RegionData.class) arrayofregion.add(this);
 	}
 	public void get()
 	{
@@ -21,7 +21,7 @@ public class RegionData {
 	public void addregion(String rregion,String ddata,int m,int w,int p)
 	{
 		Warstates k=new Warstates(m,w,p);
-		RegionData b=new RegionData(rregion,ddata,k);
+		RegionData b=new RegionData(ddata,rregion,k);
 		
 		
 	}

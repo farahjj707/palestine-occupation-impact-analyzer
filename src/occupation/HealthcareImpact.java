@@ -14,7 +14,7 @@ public class HealthcareImpact extends RegionData implements ImpactAnalyzer  {
 			super(b.data,b.region,b.warstates);
 			this.HospitalDestroyed=HospitalDestroyed;
 			this.intreatedPatients=intreatedPatients;
-			if(this.HospitalDestroyed>8||this.intreatedPatients>1000) status=false;
+			if(this.HospitalDestroyed>=8||this.intreatedPatients>=1000) status=false;
 			else status=true;
 			healtharray.add(this);
 			
@@ -52,6 +52,7 @@ public class HealthcareImpact extends RegionData implements ImpactAnalyzer  {
 		{
 			HospitalDestroyed +=a;
 			intreatedPatients+=b;
+        status = HospitalDestroyed < 8 && intreatedPatients < 1000;
 			
 			System.out.printf("after adding the data Hospitals Destroyed:%d,intreated Patients:%d",a,b);
 			if(this.HospitalDestroyed>=8||this.intreatedPatients>=1000) {status=false;
@@ -63,6 +64,7 @@ public class HealthcareImpact extends RegionData implements ImpactAnalyzer  {
 		{
 			HospitalDestroyed=c;
 			intreatedPatients=d;
+        status = HospitalDestroyed < 8 && intreatedPatients < 1000;
 			
 		//	System.out.printf("the updated data is hospitals Distroyed:%d,intreated Patients:%d",c,d);
 			//if(this.HospitalDestroyed>=8||this.intreatedPatients>=1000) {status=false;
@@ -83,7 +85,7 @@ public class HealthcareImpact extends RegionData implements ImpactAnalyzer  {
 			
 		}
 			if(this.HospitalDestroyed<4||this.intreatedPatients<100) {
-				System.out.println("severe impact");
+				System.out.println("low impact");
 				return;}
 	
 		}

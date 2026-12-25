@@ -52,3 +52,16 @@ The application uses predefined demonstration data stored in memory. It is an ed
 ## Project Purpose
 
 This project demonstrates the practical application of object-oriented programming, graphical user interfaces, multithreading, and data visualization in addressing humanitarian issues.
+
+## Application architecture
+
+![Data and GUI architecture](docs/architecture.svg)
+
+## Build and tests
+```sh
+mkdir -p build
+javac -d build src/occupation/*.java tests/occupation/DomainTests.java
+java -Djava.awt.headless=true -cp build occupation.DomainTests
+```
+
+Tests cover record identity, threshold boundaries and status recomputation. CI builds a JAR with the application's images. The data and impact labels are educational demonstration data; no live data feed is connected.

@@ -15,14 +15,16 @@ public class openclose extends Thread {
         while (true) {
             try {
                 Thread.sleep(2000);
-                for (int i = 0; i < borders.size(); i++) {
-                    Border b = borders.get(i);
-                    b.isClosed = !b.isClosed;
-                    JLabel label = labels.get(i);
-                    label.setText(b.displayStatusongUI());
-                }
+                SwingUtilities.invokeLater(() -> {
+                    for (int i = 0; i < Math.min(borders.size(), labels.size()); i++) {
+                        Border b = borders.get(i);
+                        b.isClosed = !b.isClosed;
+                        labels.get(i).setText(b.displayStatusongUI());
+                    }
+                });
             } catch (InterruptedException interruptedException) {
-                System.err.println(interruptedException.toString());
+                Thread.currentThread().interrupt();
+                return;
             }
         }
     }
