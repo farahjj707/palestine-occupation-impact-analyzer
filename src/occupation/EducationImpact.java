@@ -12,7 +12,7 @@ public class EducationImpact extends RegionData implements ImpactAnalyzer  {
 		super(b.data,b.region,b.warstates);
 		this.schoolDistroyed=schoolDistroyed;
 		this.studentDislaced=studentDislaced;
-		if(this.schoolDistroyed>8||this.studentDislaced>3000) status=false;
+		if(this.schoolDistroyed>=8||this.studentDislaced>=3000) status=false;
 		else status=true;
 		earray.add(this);
 	}
@@ -56,6 +56,7 @@ public class EducationImpact extends RegionData implements ImpactAnalyzer  {
 	{
 		schoolDistroyed+=a;
 		studentDislaced+=b;
+        status = schoolDistroyed < 8 && studentDislaced < 3000;
 		
 		System.out.printf("after adding the data schools Distroyed:%d,students Dislaced:%d",a,b);
 		if(this.schoolDistroyed>=8||this.studentDislaced>=3000) {
@@ -70,6 +71,7 @@ public class EducationImpact extends RegionData implements ImpactAnalyzer  {
 	{
 		schoolDistroyed=c;
 		studentDislaced=d;
+        status = schoolDistroyed < 8 && studentDislaced < 3000;
 		
 		System.out.printf("the updated data is schools Distroyed:%d,students Dislaced:%d",c,d);
 		if(this.schoolDistroyed>=8||this.studentDislaced>=3000) {
@@ -92,7 +94,7 @@ public class EducationImpact extends RegionData implements ImpactAnalyzer  {
 		
 	}
 		if((this.schoolDistroyed<=4)||this.studentDislaced<=500) {
-			System.out.println("severe impact");
+			System.out.println("low impact");
 			return;}
 	}
 	 void addedu(RegionData b,int s,int stu) {
@@ -101,5 +103,3 @@ public class EducationImpact extends RegionData implements ImpactAnalyzer  {
 	 }
 		
 }
-
-

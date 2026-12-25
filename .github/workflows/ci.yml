@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '23'
+      - name: Compile Java and run headless domain tests
+        run: |
+          mkdir -p build
+          javac -d build src/occupation/*.java tests/occupation/DomainTests.java
+          java -Djava.awt.headless=true -cp build occupation.DomainTests
+      - name: Package classes and application images
+        run: |
+          cp src/occupation/*.png build/occupation/
+          jar --create --file build/occupation-analyzer.jar --main-class occupation.mainn -C build occupation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: occupation-analyzer
+          path: build/occupation-analyzer.jar
